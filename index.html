@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <title>Sarah &amp; Nelson · Wedding Countdown</title>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -15,6 +16,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font-family:"Cormorant Garamond"
 @keyframes drift{50%{background-position:100% 50%}}
 main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:18px 18px 40px}
 .heart{width:min(92%,420px);margin:0 auto;display:block;cursor:pointer;animation:beat 3.2s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(80,50,20,.25))}
+.heart text{paint-order:stroke fill;stroke:rgba(255,255,255,.82);stroke-width:4.5px;stroke-linejoin:round}
 @keyframes beat{0%,100%{transform:scale(1)}8%{transform:scale(1.035)}16%{transform:scale(1)}24%{transform:scale(1.025)}32%{transform:scale(1)}}
 .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
 .leaf:nth-child(2n){animation-delay:-1.5s;animation-duration:6s}.leaf:nth-child(3n){animation-delay:-3s}
@@ -64,14 +66,17 @@ main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:18px 18px
 <svg class="heart" id="heart" viewBox="0 0 400 380" role="button" tabindex="0" aria-label="Tap for confetti">
 <defs>
 <clipPath id="hc"><path d="M200 340C60 250 40 160 70 110c28-45 96-40 130 10 34-50 102-55 130-10 30 50 10 140-130 230z"/></clipPath>
-<radialGradient id="wood" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#e8b987"/><stop offset=".6" stop-color="#f3d3ab"/><stop offset="1" stop-color="#d08e55"/></radialGradient>
+<radialGradient id="heartBlend" cx="50%" cy="45%" r="58%">
+<stop offset="0" stop-color="#fff8ef" stop-opacity="0.06"/>
+<stop offset="0.72" stop-color="#fbe3dc" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#9b5f2f" stop-opacity="0.45"/>
+</radialGradient>
 </defs>
 <g id="leaves"></g>
 <path d="M200 345C54 252 32 160 64 106c30-50 100-44 136 8 36-52 106-58 136-8 32 54 10 146-136 239z" fill="#9b5f2f"/>
 <g clip-path="url(#hc)">
-<rect width="400" height="380" fill="url(#wood)"/>
-<g fill="none" stroke="#b2733f" stroke-opacity=".5" id="rings"></g>
-<path d="M200 120L190 60M200 150L120 90M200 160L290 100M200 200L90 190" stroke="#8c5428" stroke-opacity=".45" stroke-width="1.5" fill="none"/>
+<image href="ludo.png" x="25" y="45" width="350" height="310" preserveAspectRatio="xMidYMid slice"/>
+<rect x="25" y="45" width="350" height="310" fill="url(#heartBlend)"/>
 </g>
 <text x="200" y="165" text-anchor="middle" font-family="Dancing Script,cursive" font-size="54" fill="#1b1209">Sarah</text>
 <text x="200" y="200" text-anchor="middle" font-family="Dancing Script,cursive" font-size="28" fill="#1b1209">&amp;</text>
@@ -79,7 +84,7 @@ main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:18px 18px
 </svg>
 
 <p class="lead">TOGETHER WITH THEIR FAMILIES<br>INVITE YOU TO THEIR WEDDING CELEBRATION</p>
-<div class="when">SATURDAY · DEC 19, 2026 · 3 PM</div>
+<div class="when" id="when">SATURDAY · DEC 19, 2026 · 9:00 AM</div>
 
 <div class="count" aria-live="off">
 <div class="tile"><span class="num" id="d">0</span><span class="lab">Days</span></div>
@@ -89,8 +94,8 @@ main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:18px 18px
 </div>
 <div class="msg" id="msg"></div>
 
-<div class="venue"><b>LIVING FAITH CHURCH,</b><b>NOMANSLAND, KANO</b></div>
-<div class="recep">Reception to follow<br>@ St Louis Hall Upstairs, Bompai, Kano</div>
+<div class="venue" id="church-info"><b>CHURCH SERVICE · 9:00 AM</b><b>LIVING FAITH CHURCH,</b><b>NOMANSLAND, KANO</b></div>
+<div class="recep" id="recep-info">Reception to follow @ 2:00 PM<br>@ St Louis Hall Upstairs, Bompai, Kano</div>
 
 <div class="cod"><h3>Colours of the Day</h3>
 <div class="sw"><div><i style="background:#0e8f63"></i>Emerald Green</div><div><i style="background:#e0a82e"></i>Golden</div><div><i style="background:#008b8b"></i>Teal</div></div></div>
@@ -102,10 +107,9 @@ main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:18px 18px
 </main>
 <script>
 (function(){
-var T=new Date("2026-12-19T15:00:00+01:00").getTime();
-// wood rings
-var r="";for(var i=1;i<=16;i++){r+='<ellipse cx="200" cy="'+(205-i*.6)+'" rx="'+(i*11)+'" ry="'+(i*9.5)+'" stroke-width="'+(i%3?1:1.8)+'"/>';}
-document.getElementById("rings").innerHTML=r;
+var T_CHURCH=new Date("2026-12-19T09:00:00+01:00").getTime();
+var T_CHURCH_END=new Date("2026-12-19T11:00:00+01:00").getTime();
+var T_RECEP=new Date("2026-12-19T15:00:00+01:00").getTime();
 // leaves
 var cols=["#2f7d5b","#4d9a77","#1f6b4f","#7fb59a"],L="",pts=[[60,90,-50],[40,150,-80],[55,215,-110],[95,290,-140],[130,330,-160],[340,90,50],[360,150,80],[345,215,110],[305,290,140],[270,330,160],[110,50,-30],[290,48,30],[150,25,-10],[250,22,10]];
 pts.forEach(function(p,i){L+='<g class="leaf"><ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="9" ry="26" fill="'+cols[i%4]+'" transform="rotate('+p[2]+' '+p[0]+' '+p[1]+')"/></g>';});
@@ -113,13 +117,35 @@ pts.forEach(function(p,i){L+='<g class="leaf"><ellipse cx="'+p[0]+'" cy="'+p[1]+
 document.getElementById("leaves").innerHTML=L;
 // countdown
 var ids=["d","h","m","s"].map(function(k){return document.getElementById(k)}),prev=[],msg=document.getElementById("msg");
+var whenEl=document.getElementById("when"),churchEl=document.getElementById("church-info"),recepEl=document.getElementById("recep-info");
 function pad(n){return n<10?"0"+n:""+n}
 function tick(){
-var diff=T-Date.now();
-if(diff<=0){var done=Date.now()-T<864e5;ids.forEach(function(e){e.textContent="0"});msg.textContent=done?"Today is the day! Congratulations, Sarah & Nelson!":"Sarah & Nelson are married. Congratulations!";return;}
+var now=Date.now();
+var afterChurch=now>=T_CHURCH_END;
+if(afterChurch){
+churchEl.style.display="none";
+whenEl.textContent="SATURDAY · DEC 19, 2026 · 3:00 PM";
+recepEl.innerHTML="Reception @ St Louis Hall Upstairs, Bompai, Kano";
+}else{
+churchEl.style.display="";
+whenEl.textContent="SATURDAY · DEC 19, 2026 · 9:00 AM";
+recepEl.innerHTML="Reception to follow @ 3:00 PM<br>@ St Louis Hall Upstairs, Bompai, Kano";
+}
+if(!afterChurch&&now>=T_CHURCH){
+ids.forEach(function(e){e.textContent="0"});
+msg.textContent="Church service is underway! Reception follows at 3:00 PM.";
+return;
+}
+var target=afterChurch?T_RECEP:T_CHURCH;
+var diff=target-now;
+if(diff<=0){var done=now-T_RECEP<864e5;ids.forEach(function(e){e.textContent="0"});msg.textContent=done?"Today is the day! Congratulations, Sarah & Nelson!":"Sarah & Nelson are married. Congratulations!";return;}
 var v=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];
 v.forEach(function(x,i){var t=i?pad(x):""+x;if(prev[i]!==t){ids[i].textContent=t;if(i>0&&prev[i]!==undefined){ids[i].classList.remove("tick");void ids[i].offsetWidth;ids[i].classList.add("tick");}prev[i]=t;}});
-msg.textContent=v[0]>60?"Counting every moment of love":v[0]>7?"The big day is getting close":v[0]>0?"Just days away!":"It's almost time!";
+if(afterChurch){
+msg.textContent="Church service concluded · Counting down to the Reception!";
+}else{
+msg.textContent=v[0]>60?"Counting every moment of love":v[0]>7?"The big day is getting close":v[0]>0?"Just days away!":"It's almost time for church!";
+}
 }
 tick();setInterval(tick,1000);
 // heart waterfall
@@ -143,10 +169,10 @@ function boom(){var h=document.getElementById("heart").getBoundingClientRect(),c
 for(var i=0;i<60;i++){var e=document.createElement("div"),a=Math.random()*6.28,d=80+Math.random()*220;e.className="c";e.style.cssText="left:"+cx+"px;top:"+cy+"px;background:"+cc[i%6]+";--x:"+Math.cos(a)*d+"px;--y:"+(Math.sin(a)*d+60)+"px;--r:"+Math.random()*720+"deg";document.body.appendChild(e);setTimeout(function(x){x.remove()}.bind(null,e),1700);}}
 var hs=document.getElementById("heart");hs.addEventListener("click",boom);hs.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();boom();}});
 // calendar
-var ics="BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:20261219T140000Z\nDTEND:20261219T180000Z\nSUMMARY:Sarah & Nelson's Wedding\nLOCATION:Living Faith Church\\, Nomansland\\, Kano\nDESCRIPTION:Reception to follow at St Louis Hall Upstairs\\, Bompai\\, Kano\nEND:VEVENT\nEND:VCALENDAR";
+var ics="BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:20261219T080000Z\nDTEND:20261219T180000Z\nSUMMARY:Sarah & Nelson's Wedding\nLOCATION:Living Faith Church\\, Nomansland\\, Kano\nDESCRIPTION:Church Service at 9:00 AM\\, Reception to follow at 3:00 PM at St Louis Hall Upstairs\\, Bompai\\, Kano\nEND:VEVENT\nEND:VCALENDAR";
 document.getElementById("cal").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
 // share
-document.getElementById("share").addEventListener("click",function(){var b=this;if(navigator.share){navigator.share({title:"Sarah & Nelson's Wedding",text:"Join us on Dec 19, 3 PM at Living Faith Church, Nomansland, Kano.",url:location.href.split("#")[0]}).catch(function(){});}else{try{navigator.clipboard.writeText(location.href).then(function(){b.textContent="Link copied!"});}catch(e){b.textContent="Copy the page link";}}});
+document.getElementById("share").addEventListener("click",function(){var b=this;if(navigator.share){navigator.share({title:"Sarah & Nelson's Wedding",text:"Join us on Dec 19: Church at 9:00 AM (Living Faith Church, Nomansland) & Reception at 3:00 PM (St Louis Hall Upstairs, Bompai, Kano).",url:location.href.split("#")[0]}).catch(function(){});}else{try{navigator.clipboard.writeText(location.href).then(function(){b.textContent="Link copied!"});}catch(e){b.textContent="Copy the page link";}}});
 })();
 </script>
 </body>
